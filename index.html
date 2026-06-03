@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streamlined Web Workspace & Multi-Theme Python Playground</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+</head>
+<body class="theme-vsc-dark h-screen flex flex-col overflow-hidden select-none font-sans">
+
+    <div class="flex-1 flex overflow-hidden h-[calc(100vh-1.5rem)] relative">
+
+        <section id="left-panel" class="vsc-sidebar flex flex-col h-full overflow-hidden relative" style="width: 55%;">
+            
+            <div class="vsc-tabs-row h-9 border-b vsc-border flex items-center justify-between shrink-0 overflow-hidden select-none">
+                <div class="flex items-center h-full overflow-x-auto ide-scrollbar max-w-[55%]" id="tabs-container">
+                    </div>
+                
+                <div class="px-3 shrink-0 flex items-center gap-2">
+                    <select id="theme-selector" onchange="applySelectedWorkspaceTheme()" class="text-[11px] border vsc-border bg-transparent text-current px-2 py-0.5 rounded outline-none cursor-pointer font-mono font-bold transition-all">
+                        <option value="theme-vsc-dark" class="text-slate-900 bg-white">VS Code Dark</option>
+                        <option value="theme-vsc-light" class="text-slate-900 bg-white">VS Code Light</option>
+                        <option value="theme-cyberpunk" class="text-slate-900 bg-white">Cyberpunk Neon</option>
+                        <option value="theme-ocean" class="text-slate-900 bg-white">Oceanic Solarized</option>
+                    </select>
+                    <button onclick="promptCreateFile()" class="text-[11px] bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-2 py-0.5 rounded transition-all">
+                        + New Module
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex-1 relative overflow-hidden flex">
+                <div class="w-10 bg-black/5 text-right pr-2 py-5 font-mono text-xs opacity-30 select-none leading-relaxed">
+                    1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19
+                </div>
+                
+                <div class="flex-1 h-full relative">
+                    <textarea id="editor" oninput="handleEditorInput()" onkeydown="handleEditorKeys(event)" class="w-full h-full p-5 pl-1 font-mono text-sm vsc-editor outline-none leading-relaxed ide-scrollbar font-medium" spellcheck="false"></textarea>
+                    
+                    <div id="suggestion-box" class="absolute hidden flex-col w-56 max-h-40 rounded-md overflow-y-auto z-50 text-xs font-mono border">
+                        </div>
+                </div>
+            </div>
+
+            <div class="h-10 bg-black/5 border-t vsc-border px-4 flex items-center justify-between shrink-0 text-xs select-none">
+                <span class="text-[10px] opacity-40 font-mono">Tip: Move via Up/Down keys + press Enter to complete autocompletes</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="downloadActiveFile()" class="hover:text-indigo-500 font-medium px-2 py-1">Download File</button>
+                    <button id="run-btn" onclick="executePythonWorkspace()" disabled class="bg-indigo-600 hover:bg-indigo-500 text-white disabled:bg-slate-700 disabled:text-slate-500 font-bold px-4 py-1 rounded transition-all">
+                        Run Project
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div id="layout-resizer" class="w-1 bg-transparent hover:bg-indigo-500/40 active:bg-indigo-500 cursor-col-resize flex items-center justify-center transition-colors z-20 shrink-0"></div>
+
+        <section id="right-panel" class="vsc-sidebar border-l vsc-border flex flex-col h-full overflow-hidden" style="width: 45%;">
+            <div class="h-9 vsc-tabs-row border-b vsc-border flex items-center justify-between px-4 shrink-0 select-none">
+                <div class="flex items-center gap-4 text-xs font-semibold">
+                    <span class="text-indigo-400 border-b-2 border-indigo-500 py-2 tracking-wide">TERMINAL OUTPUT</span>
+                </div>
+                <button onclick="wipeTerminalLogs()" class="text-[10px] font-mono opacity-60 hover:opacity-100 uppercase tracking-wider">Clear Logs</button>
+            </div>
+            
+            <pre id="console-output" class="flex-1 p-6 font-mono text-xs vsc-terminal overflow-auto whitespace-pre-wrap leading-relaxed ide-scrollbar bg-black/20">Initializing system modules map layers...</pre>
+        </section>
+
+    </div>
+
+    <footer class="h-6 bg-[#007acc] text-white flex items-center justify-between px-3 text-[11px] shrink-0 z-40 select-none font-mono">
+        <div class="flex items-center gap-3">
+            <span class="bg-black/20 px-2 h-full flex items-center font-bold">&#8862; Main Workspace</span>
+            <div id="runtime-status" class="flex items-center gap-1.5 text-amber-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> Loading CPython Core Core WebAssembly Environment Matrix...
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span>Ln 1, Col 1</span>
+            <span>Spaces: 4</span>
+            <span>UTF-8</span>
+            <span>Python 3.11 WASM</span>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

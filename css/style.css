@@ -1,0 +1,100 @@
+textarea {
+    tab-size: 4;
+    -moz-tab-size: 4;
+    resize: none;
+}
+.ide-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.ide-scrollbar::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.05);
+}
+.ide-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--token-scroll);
+    border-radius: 4px;
+}
+
+/* Comprehensive Theme Engine Variable Architecture Matrices */
+.theme-vsc-dark {
+    --bg-sidebar: #252526;
+    --bg-editor: #1e1e1e;
+    --bg-tabs: #2d2d2d;
+    --bg-tab-active: #1e1e1e;
+    --bg-tab-inactive: #2d2d2d;
+    --text-active: #ffffff;
+    --text-inactive: #969696;
+    --border-theme: #3c3c3c;
+    --bg-terminal: #1e1e1e;
+    --text-terminal: #4ec9b0;
+    --token-scroll: #424242;
+    --bg-suggest: #252526;
+    --bg-suggest-hover: #04395e;
+}
+.theme-vsc-light {
+    --bg-sidebar: #f3f3f3;
+    --bg-editor: #ffffff;
+    --bg-tabs: #e8e8e8;
+    --bg-tab-active: #ffffff;
+    --bg-tab-inactive: #ececec;
+    --text-active: #333333;
+    --text-inactive: #717171;
+    --border-theme: #cecece;
+    --bg-terminal: #f3f3f3;
+    --text-terminal: #0f172a;
+    --token-scroll: #c1c1c1;
+    --bg-suggest: #ffffff;
+    --bg-suggest-hover: #0060c0;
+}
+.theme-cyberpunk {
+    --bg-sidebar: #0a0512;
+    --bg-editor: #0f051d;
+    --bg-tabs: #160b29;
+    --bg-tab-active: #0f051d;
+    --bg-tab-inactive: #160b29;
+    --text-active: #00ffcc;
+    --text-inactive: #8b5cf6;
+    --border-theme: #ff007f;
+    --bg-terminal: #05020a;
+    --text-terminal: #ff007f;
+    --token-scroll: #ff007f;
+    --bg-suggest: #160b29;
+    --bg-suggest-hover: #ff007f;
+}
+.theme-ocean {
+    --bg-sidebar: #073642;
+    --bg-editor: #002b36;
+    --bg-tabs: #00212b;
+    --bg-tab-active: #002b36;
+    --bg-tab-inactive: #00212b;
+    --text-active: #93a1a1;
+    --text-inactive: #586e75;
+    --border-theme: #073642;
+    --bg-terminal: #002b36;
+    --text-terminal: #2aa198;
+    --token-scroll: #586e75;
+    --bg-suggest: #073642;
+    --bg-suggest-hover: #268bd2;
+}
+
+body {
+    background-color: var(--bg-sidebar);
+    color: var(--text-active);
+}
+.vsc-editor { background-color: var(--bg-editor); }
+.vsc-sidebar { background-color: var(--bg-sidebar); }
+.vsc-tabs-row { background-color: var(--bg-tabs); }
+.vsc-border { border-color: var(--border-theme); }
+.vsc-terminal { background-color: var(--bg-terminal); color: var(--text-terminal); }
+
+/* Floating Autocomplete Suggestions Panel Layout */
+#suggestion-box {
+    background-color: var(--bg-suggest);
+    border: 1px solid var(--border-theme);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    color: var(--text-active);
+}
+.suggest-item:hover {
+    background-color: var(--bg-suggest-hover);
+    color: white;
+}
